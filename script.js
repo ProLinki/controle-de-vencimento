@@ -1990,7 +1990,9 @@ function renderLista() {
         const lotesAtivos = p.lotes.filter(l => (parseInt(l.quantidade, 10) || 0) > 0);
         if (lotesAtivos.length === 0) return false;
         if (mostrarTodosItens) return true;
-        // A lista passa a respeitar o prazo de alerta configurado (dias).
+        // Se houve busca (termo preenchido), mostra todos os lotes do produto encontrado.
+        if (termo) return true;
+        // Caso contrario, respeita o prazo de alerta configurado (dias).
         return lotesAtivos.some(l => diasRestantes(l.vencimento) <= DIAS_ALERTA);
     });
 
@@ -2011,7 +2013,7 @@ function renderLista() {
         card.className = 'produto-card';
 
         let lotesAtivos = p.lotes.filter(l => (parseInt(l.quantidade,10)||0) > 0);
-        if (!mostrarTodosItens) lotesAtivos = lotesAtivos.filter(l => diasRestantes(l.vencimento) <= DIAS_ALERTA);
+        if (!mostrarTodosItens && !termo) lotesAtivos = lotesAtivos.filter(l => diasRestantes(l.vencimento) <= DIAS_ALERTA);
         const totalQtd = lotesAtivos.reduce((s, l) => s + (parseInt(l.quantidade, 10) || 0), 0);
         // Lote ativo mais proximo do vencimento determina a prioridade visual.
         const lotesOrd = [...lotesAtivos].sort((a, b) => new Date(a.vencimento) - new Date(b.vencimento));
